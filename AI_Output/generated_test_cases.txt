@@ -1,0 +1,73 @@
+---
+Scenario: Verify "Supporting Document" button exists on bulk upload page.
+Priority: High
+Precondition: User is on the bulk upload page.
+Steps:
+1. Navigate to the bulk upload page.
+2. Locate the elements on the page.
+Expected Result: "Supporting Document" button is visible.
+Tags: Feature, UI
+
+---
+Scenario: Verify "Supporting Document" button exists on the order review page.
+Priority: High
+Precondition: User is on the order review page.
+Steps:
+1. Navigate to the order review page.
+2. Locate the elements on the page.
+Expected Result: "Supporting Document" button is visible.
+Tags: Feature, UI
+
+---
+Scenario: Upload a valid zip file within the size limit.
+Priority: High
+Precondition: User is on the bulk upload page and has a valid zip file smaller than 25MB.
+Steps:
+1. Click the "Supporting Document" button.
+2. Select a valid zip file (e.g., 10MB).
+3. Click "Upload".
+Expected Result: File is uploaded successfully and a success message is displayed.
+Tags: Feature, Positive
+
+---
+Scenario: Upload a zip file exceeding the size limit (25MB).
+Priority: High
+Precondition: User is on the bulk upload page and has a zip file larger than 25MB.
+Steps:
+1. Click the "Supporting Document" button.
+2. Select a zip file larger than 25MB.
+3. Click "Upload".
+Expected Result: An error message indicating the file size exceeds the limit is displayed.
+Tags: Feature, Negative
+
+---
+Scenario: Re-upload a zip file, verifying the previous file is overwritten.
+Priority: High
+Precondition: User is on the bulk upload page, a zip file has already been uploaded.
+Steps:
+1. Click the "Supporting Document" button.
+2. Select a new zip file.
+3. Click "Upload".
+4. Download the uploaded file.
+Expected Result: The newly uploaded file is available, and the previously uploaded file is no longer accessible.
+Tags: Feature
+
+---
+Scenario: Verify supporting document is mapped to all orders in the bulk upload excel (IN Only).
+Priority: High
+Precondition: User is on the bulk upload page (IN only), a bulk upload excel file has been uploaded and processed. Supporting document has been uploaded.
+Steps:
+1. Process the bulk upload.
+2. For each order created or updated through bulk upload, verify associated supporting documents.
+Expected Result: The supporting document is associated with all orders created or updated through the bulk upload excel.
+Tags: Feature, IN-Specific, Backend
+
+---
+Scenario: Verify the functionality is only applicable for IN Country.
+Priority: High
+Precondition: User is on the bulk upload page in countries other than IN, supporting document has been uploaded.
+Steps:
+1. Process the bulk upload.
+2. For each order created or updated through bulk upload, verify associated supporting documents.
+Expected Result: The supporting document should not be visible in other countries.
+Tags: Feature, Negative, Country-Specific
